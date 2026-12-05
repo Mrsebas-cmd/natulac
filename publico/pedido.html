@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Seguimiento del pedido | Natu·lac</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script type="module" src="/seguimiento.mjs"></script>
+</head>
+<body>
+  <header class="marco cabecera">
+    <a class="marca" href="/" aria-label="Natu·lac, inicio"></a>
+    <a href="/" class="boton boton-borde">Ver tienda</a>
+  </header>
+  <main class="marco seguimiento">
+    <h1>Mi pedido</h1>
+    <p id="aviso-seguimiento" role="status">Cargando pedido…</p>
+    <section id="resumen-seguimiento" class="panel" aria-label="Seguimiento" hidden>
+      <div class="encabezado-dialogo">
+        <h2 id="estado-pedido" class="estado-pedido" aria-live="polite"></h2>
+        <button id="actualizar-seguimiento" class="boton boton-borde" type="button">Actualizar</button>
+      </div>
+      <p id="fecha-pedido"></p>
+      <p id="hora-pedido" class="nota" hidden></p>
+      <ul id="productos-pedido"></ul>
+      <p class="importe total"><span>Total</span><strong id="total-pedido"></strong></p>
+      <div class="guardar-enlace">
+        <p class="nota">Conserva este enlace para volver a consultar tu pedido.</p>
+        <button id="copiar-seguimiento" class="boton boton-borde" type="button">Copiar enlace</button>
+        <label id="enlace-manual" hidden>Enlace de tu pedido <input id="enlace-pedido" type="url" readonly></label>
+      </div>
+    </section>
+    <section class="panel" id="panel-opinion" aria-labelledby="titulo-opinion" hidden>
+      <h2 id="titulo-opinion">¿Cómo fue tu experiencia?</h2>
+      <p id="opinion-recibida" hidden></p>
+      <form id="opinion">
+        <fieldset>
+          <legend>Califica de 1 a 5 estrellas</legend>
+          <div id="estrellas" class="estrellas">
+            <label><input type="radio" name="estrellas" value="1" aria-label="1 estrella" required><span aria-hidden="true">☆</span></label>
+            <label><input type="radio" name="estrellas" value="2" aria-label="2 estrellas"><span aria-hidden="true">☆</span></label>
+            <label><input type="radio" name="estrellas" value="3" aria-label="3 estrellas"><span aria-hidden="true">☆</span></label>
+            <label><input type="radio" name="estrellas" value="4" aria-label="4 estrellas"><span aria-hidden="true">☆</span></label>
+            <label><input type="radio" name="estrellas" value="5" aria-label="5 estrellas"><span aria-hidden="true">☆</span></label>
+          </div>
+        </fieldset>
+        <label><span id="pregunta-opinion">Comentario (opcional)</span>
+          <textarea name="comentario" maxlength="500" rows="3"></textarea>
+        </label>
+        <button class="boton boton-fruta">Enviar opinión</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

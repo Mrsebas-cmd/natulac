@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+datos/
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+referencias/
+wrangler.produccion.jsonc
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log

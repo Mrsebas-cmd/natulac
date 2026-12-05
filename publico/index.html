@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ef">
+  <meta name="description" content="Yogures Natu·lac por pedido en Armenia, Quindío.">
+  <title>Natu·lac | Yogur por pedido en Armenia</title>
+  <link rel="stylesheet" href="/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/estilos.css">
+  <script defer src="/leaflet/leaflet.js"></script>
+  <script type="module" src="/cliente.mjs"></script>
+</head>
+<body>
+  <header class="marco cabecera">
+    <a class="marca" href="/" aria-label="Natu·lac, inicio"></a>
+    <nav class="acciones-cabecera" aria-label="Tienda">
+      <a class="boton boton-borde" href="#resumen">Carrito <span id="contador">0</span></a>
+      <a class="boton boton-borde" id="pedido-recordado" hidden>Ver mi pedido</a>
+      <a class="boton contacto-whatsapp" id="whatsapp" aria-label="Contáctanos por WhatsApp" target="_blank" rel="noopener noreferrer" hidden>
+        <span class="icono-whatsapp" aria-hidden="true"></span>
+        <span class="texto-whatsapp">Contáctanos por WhatsApp</span>
+      </a>
+    </nav>
+  </header>
+  <main class="marco">
+    <section id="sabores" aria-labelledby="titulo">
+      <h1 id="titulo" class="titulo-tienda">Elige tu sabor</h1>
+      <div class="aviso-entrega">
+        <p class="fecha" id="fecha">Consultando la tanda…</p>
+        <p class="cobertura">Domicilio gratis en Armenia</p>
+      </div>
+      <div class="avisos-tanda">
+        <p id="estado-catalogo" role="status">Cargando sabores…</p>
+        <p id="tanda-manana" class="tanda-manana" hidden></p>
+      </div>
+      <div class="catalogo">
+        <div class="sabores" id="lista"></div>
+        <aside id="resumen" class="panel resumen" aria-labelledby="titulo-resumen">
+          <h2 id="titulo-resumen">Tu pedido</h2>
+          <div id="lineas"></div>
+          <p class="importe"><span>Domicilio</span><strong>Gratis</strong></p>
+          <p class="importe total"><span>Total</span><strong id="total">$0</strong></p>
+          <button id="continuar" class="boton boton-ancho boton-fruta" type="button" disabled>Selecciona un sabor</button>
+          <p class="nota">El pago se acuerda directamente contigo.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="marco pie">
+    <strong>Natu·lac</strong>
+    <span>Armenia, Quindío</span>
+    <a href="/admin">Administración</a>
+  </footer>
+  <div class="barra-movil" id="barra-movil" hidden>
+    <button id="continuar-movil" class="boton boton-fruta" type="button">Continuar</button>
+  </div>
+  <dialog id="pedido" aria-labelledby="titulo-pedido">
+    <div class="encabezado-dialogo">
+      <h2 id="titulo-pedido">¿Dónde entregamos?</h2>
+      <button type="button" class="boton boton-borde" id="cerrar">Cerrar</button>
+    </div>
+    <p id="mensaje-pedido" role="status"></p>
+    <a id="ver-seguimiento" class="boton boton-borde" hidden>Ver seguimiento de mi pedido</a>
+    <form id="datos">
+      <p id="entrega"></p>
+      <label>Nombre <input name="nombre" required minlength="2" maxlength="80" autocomplete="name"></label>
+      <label>Teléfono <input name="telefono" required type="tel" maxlength="22" autocomplete="tel"></label>
+      <label>Barrio <input name="barrio" maxlength="80"></label>
+      <label>Dirección en Armenia <input name="direccion" required minlength="5" maxlength="180" autocomplete="street-address"></label>
+      <label>Indicaciones (opcional) <input name="indicaciones" maxlength="180"></label>
+      <fieldset>
+        <legend>Punto de entrega</legend>
+        <p class="nota" id="mapa-entrega-ayuda">Toca el mapa para poner el pin y arrástralo si necesitas moverlo.</p>
+        <div class="mapa mapa-entrega" id="mapa-entrega" role="region" aria-label="Mapa para marcar el punto de entrega"></div>
+        <p class="nota" id="mapa-entrega-estado" role="status" hidden></p>
+        <button class="boton boton-borde" type="button" id="ubicacion">Usar mi ubicación</button>
+        <p class="nota" id="ubicacion-ayuda" role="status"></p>
+        <details id="coordenadas-entrega">
+          <summary>Ingresar coordenadas manualmente</summary>
+          <div class="coordenadas">
+            <label>Latitud <input name="latitud" type="number" step="any" min="-90" max="90"></label>
+            <label>Longitud <input name="longitud" type="number" step="any" min="-180" max="180"></label>
+          </div>
+        </details>
+      </fieldset>
+      <button class="boton boton-ancho" id="confirmar">Confirmar pedido</button>
+      <button class="boton boton-borde boton-ancho" id="volver" type="button">Volver al pedido</button>
+    </form>
+  </dialog>
+</body>
+</html>

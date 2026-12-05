@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "natulac",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "preview_urls": false,
+  "workers_dev": true,
+  "send_metrics": false,
+  "assets": {
+    "directory": "./dist/publico",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "NATULAC_DB",
+      "database_name": "natulac",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migraciones"
+    }
+  ],
+  "triggers": { "crons": ["* * * * *"] }
+}

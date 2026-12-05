@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administración | Natu·lac</title>
+  <link rel="stylesheet" href="/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/estilos.css">
+  <script defer src="/leaflet/leaflet.js"></script>
+  <script type="module" src="/admin.mjs"></script>
+</head>
+<body>
+  <header class="marco cabecera">
+    <a class="marca" href="/" aria-label="Natu·lac, inicio"></a>
+    <a href="/" class="boton boton-borde">Ver tienda</a>
+  </header>
+  <main class="marco administracion">
+    <p class="etiqueta">Administración</p>
+    <h1>Tandas y pedidos</h1>
+    <p id="estado" role="status"></p>
+    <form class="panel acceso" id="acceso" hidden>
+      <h2>Iniciar sesión</h2>
+      <label>Usuario <input name="usuario" required autocomplete="username"></label>
+      <label>Clave <input name="clave" type="password" required autocomplete="current-password"></label>
+      <button class="boton">Entrar</button>
+    </form>
+    <section id="panel" hidden aria-label="Gestión de tandas y pedidos">
+      <div class="barra-admin">
+        <p id="usuario"></p>
+        <button type="button" class="boton boton-borde" id="salir">Cerrar sesión</button>
+      </div>
+      <div class="atajos-tanda" aria-label="Fechas rápidas">
+        <button class="boton boton-borde" id="hoy" type="button" aria-pressed="false">Hoy</button>
+        <button class="boton boton-borde" id="manana" type="button" aria-pressed="false">Mañana</button>
+      </div>
+      <label class="seleccion-fecha">Fecha de la tanda <input id="fecha-admin" type="date" required></label>
+      <details class="panel panel-mapa" id="panel-mapa">
+        <summary>Mapa de domicilios</summary>
+        <div class="filtros-mapa">
+          <label>Barrio <select id="barrio-mapa"><option value="">Todos</option></select></label>
+          <label>Estado <select id="estado-mapa"><option value="">Todos</option><option value="pendiente">Pendientes</option><option value="en-camino">En camino</option><option value="entregado">Entregados</option></select></label>
+        </div>
+        <p class="nota" id="conteo-mapa" role="status"></p>
+        <div class="mapa mapa-admin" id="mapa-domicilios" role="region" aria-label="Mapa privado de domicilios"></div>
+        <p class="nota" id="mapa-admin-estado" role="status" hidden></p>
+        <p class="nota leyenda-mapa"><span class="pin-pendiente">Pendiente</span><span class="pin-en-camino">En camino</span><span class="pin-entregado">Entregado</span></p>
+      </details>
+      <div class="columnas-admin">
+        <form class="panel" id="tanda">
+          <h2>Inventario</h2>
+          <p>Indica el total producido por sabor para la fecha seleccionada.</p>
+          <div id="cantidades"></div>
+          <button class="boton">Guardar y publicar tanda</button>
+        </form>
+        <section class="panel" aria-labelledby="titulo-pedidos">
+          <div class="encabezado-dialogo"><h2 id="titulo-pedidos">Pedidos</h2><button class="boton boton-borde" id="actualizar" type="button">Actualizar</button></div>
+          <p id="pendientes"></p>
+          <p class="nota" id="opiniones-fecha"></p>
+          <p class="nota" id="configuracion-telegram"></p>
+          <div id="pedidos"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
